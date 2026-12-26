@@ -1,0 +1,23 @@
+# Java compiled files
+*.class
+
+# Maven build files
+target/
+
+# IDE files
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+
+# Environment variables
+.env
+.env.*
+
+# Log files
+*.log
+
+# Windows files
+Thumbs.db
+Desktop.ini
