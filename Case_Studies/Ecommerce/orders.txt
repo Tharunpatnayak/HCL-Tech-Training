@@ -1,0 +1,7 @@
+
+Order ID: ORDER_3000
+Customer: C1
+Total Amount: 51579.0
+Status: PROCESSED
+Order Date: 2026-12-02T22:21:05.682831300
+----------------------

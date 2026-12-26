@@ -1,0 +1,56 @@
+
+Transaction ID: TRANS_2006
+Account Number: ACC_3001
+Transaction Type: ATM WITHDRAWAL
+Amount: 500.0
+Transaction Date: 2026-12-03T13:09:46.799657400
+----------------------
+
+Transaction ID: TRANS_2004
+Account Number: ACC_3003
+Transaction Type: TRANSFER DEBIT
+Amount: 1000.0
+Transaction Date: 2026-12-03T13:09:46.785657100
+----------------------
+
+Transaction ID: TRANS_2005
+Account Number: ACC_3002
+Transaction Type: TRANSFER CREDIT
+Amount: 1000.0
+Transaction Date: 2026-12-03T13:09:46.785657100
+----------------------
+
+Transaction ID: TRANS_2007
+Account Number: ACC_3002
+Transaction Type: ATM DEPOSIT
+Amount: 1500.0
+Transaction Date: 2026-12-03T13:09:46.799657400
+----------------------
+
+Transaction ID: TRANS_2002
+Account Number: ACC_3001
+Transaction Type: TRANSFER DEBIT
+Amount: 2000.0
+Transaction Date: 2026-12-03T13:09:46.783657100
+----------------------
+
+Transaction ID: TRANS_2003
+Account Number: ACC_3003
+Transaction Type: TRANSFER CREDIT
+Amount: 2000.0
+Transaction Date: 2026-12-03T13:09:46.783657100
+----------------------
+
+Transaction ID: TRANS_2001
+Account Number: ACC_3002
+Transaction Type: WITHDRAWAL
+Amount: 3000.0
+Transaction Date: 2026-12-03T13:09:46.782655800
+----------------------
+
+Transaction ID: TRANS_2000
+Account Number: ACC_3001
+Transaction Type: DEPOSIT
+Amount: 5000.0
+Transaction Date: 2026-12-03T13:09:46.782655800
+----------------------
