@@ -18,32 +18,48 @@ import com.cvr.studentmgmtapp.model.Student;
 import com.cvr.studentmgmtapp.service.StudentService;
 
 import io.swagger.v3.oas.annotations.tags.Tag;
-@Tag(name = "Student Controller", description = "API endpoints for managing students")
+import jakarta.validation.Valid;
+
+import com.cvr.studentmgmtapp.exceptions.CourseNotFoundException;
+import com.cvr.studentmgmtapp.model.Course;
+import com.cvr.studentmgmtapp.service.CourseService;
+
+
+
+@Tag(name = "Student Controller", description = "Controller for managing students")
 @RestController
 @RequestMapping("/students")
 public class StudentController {
     private StudentService studentService;
-    StudentController(StudentService studentService){
+    private CourseService courseService;
+    public StudentController(StudentService studentService, CourseService courseService) {
         this.studentService = studentService;
+        this.courseService = courseService;
     }
     @PostMapping
-    public ResponseEntity<Student> saveStudent(@RequestBody Student student) {
-    Student savedStudent = studentService.saveStudent(student);
-        return ResponseEntity.ok(savedStudent);
+    public ResponseEntity<Student> saveStudent(@Valid @RequestBody Student student) {   
+        Student res=studentService.saveStudent(student);  
+        Course course=courseService.findCourseById(student.getCourse().getCourseId()).orElseThrow(null);
+           if(course!=null){
+            res.setCourse(course);
+        }
+        return ResponseEntity.ok(res);
+        // return new ResponseEntity<Student>(res,HttpStatus.CREATED);
     }
     @GetMapping
     public ResponseEntity<List<Student>> findAllStudents() {
-        List<Student> students = studentService.findAllStudents();
-        return ResponseEntity.ok(students);
+        return ResponseEntity.ok(studentService.findAllStudents());
     }
     @GetMapping("/{id}")
     public ResponseEntity<Student> findStudentById(@PathVariable int id) {
-    Optional<Student> student = studentService.findStudentById(id);
-        if (student.isPresent()) {
+        Optional<Student> student=studentService.findStudentById(id);
+        if(student.isPresent()){
             return ResponseEntity.ok(student.get());
-        } else {
-throw new StudentNotFoundException("Student not found with id: " + id);
         }
+        else{
+            throw new StudentNotFoundException("Student not found with id: "+id);
+            }
+        
     }
     @GetMapping("/name/{name}")
     public ResponseEntity<Student> findStudentByName(@PathVariable String name) {
@@ -55,12 +71,24 @@ throw new StudentNotFoundException("Student not found with id: " + id);
         }
     }
     @GetMapping("/age/{age}")
-    public ResponseEntity<List<Student>> findStudentsByAgeLessThanEqual(@PathVariable int age) {
+    public ResponseEntity<List<Student>> findStudentsByAge(@PathVariable int age) {
         List<Student> students = studentService.findStudentsByAgeLessThanEqual(age);
         return ResponseEntity.ok(students);
     }
+    
+    
     @ExceptionHandler(StudentNotFoundException.class)
     public ResponseEntity<String> handleStudentNotFound(StudentNotFoundException ex) {
         return new ResponseEntity<String>(ex.getMessage(),HttpStatus.NOT_FOUND);
     }
+    @GetMapping("/course/{courseId}")
+    public ResponseEntity<List<Student>> findStudentsByCourse(@PathVariable long courseId) {
+        Optional<Course> course = courseService.findCourseById(courseId);
+        if (!course.isPresent()) {
+            throw new CourseNotFoundException("Course not found with id: " + courseId);
+        }
+        List<Student> students = studentService.findStudentsByCourse(course.get());
+        return ResponseEntity.ok(students);
+    }
+
 }

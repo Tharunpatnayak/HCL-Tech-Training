@@ -1,34 +1,38 @@
 package com.cvr.studentmgmtapp.model;
 
-import jakarta.annotation.Generated;
-import jakarta.persistence.Column;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
-@Entity(name = "student")
+@Entity(name="student")
 public class Student {
     @Id
-    @GeneratedValue(strategy=GenerationType.IDENTITY)
-    private int id;
-    @Column(name = "name", nullable = false)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private long student_Id;
+    @NotBlank(message="Name is mandatory")
+    @Size(min=2,max=50,message="Name should be between 2 and 50 characters")
     private String name;
+    @Min(value=18,message="Age should be greater than or equal to 18")
+    @Max(value=20,message="Age should be less than or equal to 20")
     private int age;
-    public Student(){
+    @ManyToOne
 
+    private Course course;
+    public Student(){}
+    public long getStudentId() {
+        return student_Id;
     }
-   public Student(int id, String name, int age) {
-        this.id = id;
+    public Student(String name, int age, Course course) {
         this.name = name;
         this.age = age;
-    }
-    public Student(String name, int age) {
-        this.name = name;
-        this.age = age;
-    }
-    public int getId() {
-        return id;
+        this.course = course;
     }
     public String getName() {
         return name;
@@ -36,15 +40,19 @@ public class Student {
     public int getAge() {
         return age;
     }
-    //setters
-    public void setId(int id) {
-        this.id = id;
+    public void setStudentId(long studentId) {
+        this.student_Id = studentId;
     }
     public void setName(String name) {
         this.name = name;
     }
     public void setAge(int age) {
         this.age = age;
-    }   
-
+    }
+    public Course getCourse() {
+        return course;
+    }
+    public void setCourse(Course course) {
+        this.course = course;
+    }
 }
